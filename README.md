@@ -1,11 +1,28 @@
-<div align="center">
+# Waterfall Chart Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Interactive waterfall chart builder with spreadsheet clipboard column mapping, custom HEX/RGB/CMYK categories, click-to-edit chart labels, reusable style templates, light/dark themes, high-DPI PNG export, and full JSON backup export/import.
 
-  <h1>Built with AI Studio</h2>
+All processing runs entirely in memory in your browser with zero browser storage (`localStorage`/`cookies`) used.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Local Development
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm ci
+npm run dev
+```
 
-</div>
+## Production Build
+
+```bash
+npm run lint
+npm run build
+```
+
+## Deploying to Vercel & GitHub Actions
+
+- **Vercel**: Import this repository in Vercel — `vercel.json`, `.npmrc`, and `package-lock.json` are preconfigured for zero-setup Vite builds and SPA routing.
+- **GitHub Actions**: `.github/workflows/ci.yml` automatically runs `npm ci`, `npm run lint`, and `npm run build` on every push and pull request.
+
+---
+
+Developed by Ammar Thaqif
