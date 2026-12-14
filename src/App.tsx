@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BookOpen,
   Check,
   ClipboardPaste,
   Copy,
-  Download,
   FileDown,
   FileUp,
   PanelLeft,
@@ -31,6 +31,7 @@ import { WaterfallChart } from './components/WaterfallChart';
 import { ClipboardModal } from './components/ClipboardModal';
 import { SettingsModal } from './components/SettingsModal';
 import { EditableChartLabelField, LabelEditModal } from './components/LabelEditModal';
+import { UserGuideModal } from './components/UserGuideModal';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -56,6 +57,7 @@ export default function App() {
   const [clipboardModalOpen, setClipboardModalOpen] = useState(false);
   const [pastedText, setPastedText] = useState('');
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [userGuideOpen, setUserGuideOpen] = useState(false);
   const [labelModalState, setLabelModalState] = useState<{
     isOpen: boolean;
     focusField: EditableChartLabelField;
@@ -84,7 +86,7 @@ export default function App() {
   // Global paste listener so Ctrl+V anywhere outside inputs opens Column Mapping Modal
   useEffect(() => {
     const handleGlobalPaste = (event: ClipboardEvent) => {
-      if (clipboardModalOpen || settingsModalOpen || labelModalState.isOpen) return;
+      if (clipboardModalOpen || settingsModalOpen || labelModalState.isOpen || userGuideOpen) return;
       const target = event.target as HTMLElement | null;
       const isEditingField =
         target &&
@@ -103,7 +105,7 @@ export default function App() {
 
     window.addEventListener('paste', handleGlobalPaste);
     return () => window.removeEventListener('paste', handleGlobalPaste);
-  }, [clipboardModalOpen, settingsModalOpen, labelModalState.isOpen]);
+  }, [clipboardModalOpen, settingsModalOpen, labelModalState.isOpen, userGuideOpen]);
 
   const allTemplates = useMemo(
     () => [...customTemplates, ...BUILTIN_TEMPLATES],
@@ -408,6 +410,15 @@ export default function App() {
                   <span>Settings</span>
                 </button>
 
+                <button
+                  type="button"
+                  onClick={() => setUserGuideOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  <span>User Guide</span>
+                </button>
+
                 <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
 
                 <input
@@ -635,6 +646,12 @@ export default function App() {
           handleUpdateConfig(patch);
           showToast('Updated chart labels');
         }}
+      />
+
+      {/* In-App User Guide Modal */}
+      <UserGuideModal
+        isOpen={userGuideOpen}
+        onClose={() => setUserGuideOpen(false)}
       />
 
       {/* Non-blocking feedback toast */}
